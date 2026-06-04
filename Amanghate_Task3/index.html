@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aman Temperature Converter</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#667eea,#764ba2);
+    }
+
+    .container{
+      width:400px;
+      background:white;
+      padding:40px;
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+      text-align:center;
+      animation:fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .container h1{
+      margin-bottom:10px;
+      color:#333;
+      font-size:32px;
+    }
+
+    .container p{
+      color:#777;
+      margin-bottom:30px;
+    }
+
+    input{
+      width:100%;
+      padding:15px;
+      border:2px solid #ddd;
+      border-radius:10px;
+      font-size:18px;
+      margin-bottom:20px;
+      outline:none;
+      transition:0.3s;
+    }
+
+    input:focus{
+      border-color:#667eea;
+    }
+
+    select{
+      width:100%;
+      padding:15px;
+      border:2px solid #ddd;
+      border-radius:10px;
+      font-size:18px;
+      margin-bottom:20px;
+      outline:none;
+      cursor:pointer;
+    }
+
+    button{
+      width:100%;
+      padding:15px;
+      background:#667eea;
+      border:none;
+      border-radius:10px;
+      color:white;
+      font-size:18px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      background:#5a67d8;
+      transform:scale(1.02);
+    }
+
+    .result-box{
+      margin-top:25px;
+      padding:20px;
+      border-radius:12px;
+      background:#f4f4f4;
+    }
+
+    .result{
+      font-size:28px;
+      font-weight:bold;
+      color:#333;
+    }
+
+    .error{
+      margin-top:10px;
+      color:red;
+      font-size:16px;
+    }
+
+    .footer{
+      margin-top:25px;
+      color:#888;
+      font-size:14px;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Temperature Converter</h1>
+
+    <p>Convert Celsius, Fahrenheit & Kelvin</p>
+
+    <!-- INPUT -->
+
+    <input 
+      type="text" 
+      id="temperature"
+      placeholder="Enter Temperature"
+    >
+
+    <!-- DROPDOWN -->
+
+    <select id="conversionType">
+
+      <option value="cToF">
+        Celsius → Fahrenheit
+      </option>
+
+      <option value="fToC">
+        Fahrenheit → Celsius
+      </option>
+
+      <option value="cToK">
+        Celsius → Kelvin
+      </option>
+
+      <option value="kToC">
+        Kelvin → Celsius
+      </option>
+
+    </select>
+
+    <!-- BUTTON -->
+
+    <button onclick="convertTemperature()">
+      Convert Temperature
+    </button>
+
+    <!-- RESULT -->
+
+    <div class="result-box">
+
+      <div class="result" id="result">
+        -- Result --
+      </div>
+
+      <div class="error" id="error"></div>
+
+    </div>
+
+    <div class="footer">
+      Created by Aman
+    </div>
+
+  </div>
+
+  <script>
+
+    function convertTemperature(){
+
+      let temp =
+        document.getElementById("temperature").value;
+
+      let type =
+        document.getElementById("conversionType").value;
+
+      let result =
+        document.getElementById("result");
+
+      let error =
+        document.getElementById("error");
+
+      error.innerHTML = "";
+
+      // VALIDATION
+
+      if(temp === "" || isNaN(temp)){
+
+        error.innerHTML =
+          "Please enter a valid number";
+
+        result.innerHTML = "-- Result --";
+
+        return;
+
+      }
+
+      temp = Number(temp);
+
+      let convertedValue;
+
+      // Celsius to Fahrenheit
+
+      if(type === "cToF"){
+
+        convertedValue =
+          (temp * 9/5) + 32;
+
+        result.innerHTML =
+          temp + " °C = " +
+          convertedValue.toFixed(2) + " °F";
+
+      }
+
+      // Fahrenheit to Celsius
+
+      else if(type === "fToC"){
+
+        convertedValue =
+          (temp - 32) * 5/9;
+
+        result.innerHTML =
+          temp + " °F = " +
+          convertedValue.toFixed(2) + " °C";
+
+      }
+
+      // Celsius to Kelvin
+
+      else if(type === "cToK"){
+
+        convertedValue =
+          temp + 273.15;
+
+        result.innerHTML =
+          temp + " °C = " +
+          convertedValue.toFixed(2) + " K";
+
+      }
+
+      // Kelvin to Celsius
+
+      else if(type === "kToC"){
+
+        convertedValue =
+          temp - 273.15;
+
+        result.innerHTML =
+          temp + " K = " +
+          convertedValue.toFixed(2) + " °C";
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
